@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jorge Baaz · Exel Solar</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap');
+
+  :root{
+    --night:#10152B;
+    --night-2:#161C36;
+    --amber:#F5A623;
+    --ember:#E85D2F;
+    --sky:#8FD9E8;
+    --paper:#F7F5F0;
+    --line:rgba(247,245,240,0.14);
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 50% -10%, rgba(245,166,35,0.20), transparent 55%),
+      var(--night);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:32px 18px;
+  }
+
+  /* subtle solar-panel cell texture */
+  .grid-bg{
+    position:fixed;
+    inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:34px 34px;
+    mask-image:radial-gradient(circle at 50% 20%, black, transparent 70%);
+    opacity:0.5;
+    pointer-events:none;
+  }
+
+  .card{
+    position:relative;
+    width:100%;
+    max-width:400px;
+    background:linear-gradient(180deg, var(--night-2), var(--night));
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:38px 30px 30px;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.6);
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--sky);
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:7px;height:7px;
+    border-radius:50%;
+    background:var(--amber);
+    box-shadow:0 0 12px 2px var(--amber);
+  }
+
+  h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:32px;
+    font-weight:700;
+    line-height:1.1;
+    margin:0 0 6px;
+    background:linear-gradient(120deg, var(--paper) 40%, var(--amber));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  .role{
+    font-size:15px;
+    color:rgba(247,245,240,0.65);
+    margin:0 0 26px;
+  }
+  .role strong{color:var(--paper); font-weight:600;}
+
+  .divider{
+    height:1px;
+    background:linear-gradient(90deg, var(--ember), transparent);
+    margin:0 0 24px;
+  }
+
+  .info-list{
+    list-style:none;
+    margin:0 0 30px;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .info-list li{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:14.5px;
+  }
+  .info-list .tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    letter-spacing:0.08em;
+    color:var(--amber);
+    text-transform:uppercase;
+    width:52px;
+    flex-shrink:0;
+  }
+  .info-list a{
+    color:var(--paper);
+    text-decoration:none;
+  }
+  .info-list a:hover, .info-list a:focus-visible{color:var(--sky);}
+
+  .actions{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+
+  .btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:15px 18px;
+    border-radius:12px;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:15px;
+    font-weight:600;
+    text-decoration:none;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:active{transform:scale(0.98);}
+  .btn:focus-visible{outline:2px solid var(--sky); outline-offset:2px;}
+
+  .btn-primary{
+    background:linear-gradient(120deg, var(--amber), var(--ember));
+    color:var(--night);
+  }
+  .btn-primary:hover{box-shadow:0 10px 24px -8px rgba(232,93,47,0.55);}
+
+  .btn-secondary{
+    background:transparent;
+    border-color:var(--line);
+    color:var(--paper);
+  }
+  .btn-secondary:hover{border-color:var(--sky); color:var(--sky);}
+
+  .btn svg{width:18px;height:18px; flex-shrink:0;}
+
+  .footer-note{
+    margin-top:24px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    color:rgba(247,245,240,0.35);
+    text-align:center;
+    letter-spacing:0.03em;
+  }
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<div class="card">
+  <div class="eyebrow">Energía Solar · Yucatán</div>
+
+  <h1>Jorge Baaz</h1>
+  <p class="role"><strong>Exel Solar</strong></p>
+
+  <div class="divider"></div>
+
+  <ul class="info-list">
+    <li><span class="tag">Tel</span><a href="tel:+529993405389">999 340 5389</a></li>
+    <li><span class="tag">Mail</span><a href="mailto:jorgebaaz@hotmail.com">jorgebaaz@hotmail.com</a></li>
+  </ul>
+
+  <div class="actions">
+    <a class="btn btn-primary" id="saveContact" href="#" download="Jorge_Baaz.vcf">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Guardar contacto
+    </a>
+    <a class="btn btn-secondary" href="https://wa.me/529993405389?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.05c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.95-.31-1.64-.6-2.88-1.24-4.76-4.13-4.9-4.32-.14-.19-1.17-1.55-1.17-2.96 0-1.4.74-2.09 1-2.38.26-.28.58-.35.77-.35.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2 .9 2.15.07.15.12.32.02.51-.1.19-.15.3-.3.47-.14.16-.31.36-.44.49-.15.14-.3.3-.13.6.17.28.75 1.23 1.6 1.99 1.1.98 2.03 1.29 2.32 1.43.29.14.46.12.63-.07.17-.19.72-.84.92-1.13.19-.29.38-.24.63-.14.26.1 1.65.78 1.93.92.28.14.47.21.54.33.07.12.07.68-.17 1.36z"/></svg>
+      Abrir WhatsApp
+    </a>
+  </div>
+
+  <p class="footer-note">TOCA "GUARDAR CONTACTO" PARA AGREGARLO A TU AGENDA</p>
+</div>
+
+<script>
+  const vcard = [
+    "BEGIN:VCARD",
+    "VERSION:3.0",
+    "FN:Jorge Baaz",
+    "ORG:Exel Solar",
+    "TEL;TYPE=CELL:+529993405389",
+    "EMAIL:jorgebaaz@hotmail.com",
+    "END:VCARD"
+  ].join("\n");
+
+  const blob = new Blob([vcard], { type: "text/vcard" });
+  const url = URL.createObjectURL(blob);
+  document.getElementById("saveContact").href = url;
+</script>
+
+</body>
+</html>
